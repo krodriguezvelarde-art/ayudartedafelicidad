@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fundación Ayudar te da Felicidad</title>
+
+  <!-- ============================================================
+       FUENTES - Puedes cambiar las fuentes aquí
+       Visita: https://fonts.google.com para elegir otras
+  ============================================================ -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ============================================================
+       COLORES PRINCIPALES - Modifica aquí para cambiar toda la paleta
+    ============================================================ */
+    :root {
+      --pink:        #FF2D8B;       /* Rosa principal (botones, acentos) */
+      --pink-light:  #FF6BB5;       /* Rosa claro (degradados) */
+      --pink-dark:   #C4006A;       /* Rosa oscuro (hover) */
+      --purple:      #7B2F8E;       /* Morado (degradados de fondo) */
+      --black:       #111111;       /* Negro (textos principales) */
+      --white:       #FFFFFF;       /* Blanco */
+      --gray-light:  #F7F7F7;       /* Gris claro (fondos de sección) */
+      --gray:        #888888;       /* Gris (texto secundario) */
+    }
+
+    /* ============================================================
+       RESET Y BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--black);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a  { text-decoration: none; color: inherit; }
+
+    /* ============================================================
+       BARRA DE NAVEGACIÓN
+       - Cambia el nombre/logo en el HTML más abajo
+       - Agrega o quita enlaces en la lista <ul>
+    ============================================================ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 6%;
+      background: rgba(255,255,255,0.97);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+      transition: box-shadow .3s;
+    }
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .nav-logo span.small {
+      font-family: 'Poppins', sans-serif;
+      font-size: .65rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+    .nav-logo span.big {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--black);
+    }
+    .nav-logo span.big em {
+      font-style: normal;
+      color: var(--pink);
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-links a {
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--black);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--pink); }
+
+    /* Botón de llamada en la nav */
+    .btn-nav {
+      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+      color: var(--white) !important;
+      padding: .45rem 1.2rem;
+      border-radius: 50px;
+      font-size: .85rem !important;
+      font-weight: 700 !important;
+      transition: transform .2s, box-shadow .2s !important;
+      box-shadow: 0 4px 14px rgba(255,45,139,.35);
+    }
+    .btn-nav:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255,45,139,.45);
+      color: var(--white) !important;
+    }
+
+    /* Hamburguesa móvil */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2.5px;
+      background: var(--black);
+      border-radius: 4px;
+      transition: .3s;
+    }
+
+    /* ============================================================
+       SECCIÓN HERO (Banner principal)
+       - Cambia el título, subtítulo y texto del botón aquí abajo en el HTML
+       - Para cambiar la imagen de fondo, busca background-image en este bloque
+    ============================================================ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+    /* Fondo degradado — puedes poner una imagen real:
+       background: url('tu-imagen.jpg') center/cover no-repeat; */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--purple) 0%, var(--pink-dark) 50%, var(--pink) 100%);
+    }
+    /* Formas decorativas del hero */
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.06);
+      top: -120px; right: -80px;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.08);
+      bottom: 60px; left: 5%;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 6%;
+      max-width: 680px;
+      animation: fadeUp .8s ease both;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,.2);
+      color: var(--white);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .35rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1.4rem;
+      backdrop-filter: blur(6px);
+    }
+    .hero h1 {
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 span { color: #FFD6EF; }   /* Color del texto resaltado en el título */
+    .hero p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.85);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      max-width: 520px;
+    }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* Tarjeta de teléfono flotante en el hero */
+    .hero-phone-card {
+      position: absolute;
+      right: 6%;
+      bottom: 10%;
+      z-index: 3;
+      background: var(--white);
+      border-radius: 20px;
+      padding: 1.4rem 2rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+      text-align: center;
+      animation: fadeUp .9s .3s ease both;
+    }
+    .hero-phone-card .label {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: .4rem;
+    }
+    .hero-phone-card .number {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--pink);
+    }
+    .hero-phone-card .sub {
+      font-size: .75rem;
+      color: var(--gray);
+      margin-top: .3rem;
+    }
+
+    /* Corazones decorativos del hero */
+    .hearts {
+      position: absolute;
+      z-index: 2;
+      top: 18%;
+      right: 20%;
+      display: flex;
+      gap: .4rem;
+      animation: float 3s ease-in-out infinite;
+    }
+    .hearts span { font-size: 2rem; }
+
+    /* ============================================================
+       BOTONES REUTILIZABLES
+    ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .8rem 2rem;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: .95rem;
+      cursor: pointer;
+      border: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-3px); }
+
+    .btn-primary {
+      background: var(--white);
+      color: var(--pink);
+      box-shadow: 0 6px 24px rgba(0,0,0,.15);
+    }
+    .btn-primary:hover { box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,.6);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.1); }
+
+    .btn-pink {
+      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+      color: var(--white);
+      box-shadow: 0 6px 20px rgba(255,45,139,.4);
+    }
+    .btn-pink:hover { box-shadow: 0 10px 28px rgba(255,45,139,.55); }
+
+    /* ============================================================
+       SECCIÓN: ESTADÍSTICAS / NÚMEROS IMPACTANTES
+       - Edita los números y descripciones en el HTML (busca <section class="stats">)
+       - Puedes agregar o quitar tarjetas copiando un <div class="stat-card">
+    ============================================================ */
+    .stats {
+      background: var(--gray-light);
+      padding: 4rem 6%;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .stat-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,.06);
+      transition: transform .3s;
+    }
+    .stat-card:hover { transform: translateY(-6px); }
+    .stat-icon { font-size: 2.2rem; margin-bottom: .8rem; }
+    .stat-number {
+      font-family: 'Nunito', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--pink);
+      line-height: 1;
+      margin-bottom: .4rem;
+    }
+    .stat-label {
+      font-size: .85rem;
+      color: var(--gray);
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       SECCIÓN: NOSOTROS / QUIÉNES SOMOS
+       - Edita el texto en el HTML (busca <section id="nosotros">)
+    ============================================================ -->
+    */
+    .about {
+      padding: 6rem 6%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-img-box {
+      border-radius: 30px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+    }
+    /* Tarjeta flotante dentro de la imagen */
+    .about-badge {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: var(--pink);
+      color: var(--white);
+      border-radius: 20px;
+      padding: 1.2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(255,45,139,.4);
+    }
+    .about-badge strong {
+      font-family: 'Nunito', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      display: block;
+    }
+    .about-badge span { font-size: .75rem; opacity: .9; }
+
+    .section-tag {
+      display: inline-block;
+      background: #FFE8F4;
+      color: var(--pink);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .3rem .9rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+    .section-title em {
+      font-style: normal;
+      color: var(--pink);
+    }
+    .section-body {
+      color: var(--gray);
+      line-height: 1.8;
+      margin-bottom: 1.4rem;
+      font-size: .97rem;
+    }
+
+    /* ============================================================
+       SECCIÓN: PROGRAMAS / ÁREAS DE TRABAJO
+       - Edita las tarjetas en el HTML (busca <section id="programas">)
+       - Puedes agregar más <div class="program-card"> o eliminar
+    ============================================================ -->
+    */
+    .programs {
+      background: var(--gray-light);
+      padding: 6rem 6%;
+      text-align: center;
+    }
+    .programs-header { max-width: 600px; margin: 0 auto 3.5rem; }
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .program-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      text-align: left;
+      box-shadow: 0 4px 20px rgba(0,0,0,.06);
+      transition: transform .3s, box-shadow .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .program-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+    }
+    .program-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 40px rgba(0,0,0,.1);
+    }
+    .program-icon { font-size: 2.5rem; margin-bottom: 1.2rem; }
+    .program-title {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin-bottom: .6rem;
+    }
+    .program-desc {
+      font-size: .88rem;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       SECCIÓN: CÓMO AYUDAR / DONACIONES
+       - Edita los pasos en el HTML (busca <section id="donar">)
+    ============================================================ -->
+    */
+    .donate {
+      padding: 6rem 6%;
+      background: linear-gradient(135deg, var(--purple) 0%, var(--pink-dark) 60%, var(--pink) 100%);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .donate::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.05);
+      top: -200px; right: -100px;
+    }
+    .donate-inner { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; }
+    .donate .section-tag { background: rgba(255,255,255,.2); color: var(--white); }
+    .donate .section-title { color: var(--white); }
+    .donate .section-body { color: rgba(255,255,255,.8); max-width: 560px; margin: 0 auto 2.5rem; }
+
+    .donate-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .donate-step {
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,.2);
+    }
+    .step-number {
+      font-family: 'Nunito', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: rgba(255,255,255,.3);
+      line-height: 1;
+      margin-bottom: .5rem;
+    }
+    .step-title {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: .4rem;
+    }
+    .step-desc { font-size: .83rem; opacity: .8; line-height: 1.6; }
+
+    /* ============================================================
+       SECCIÓN: TESTIMONIOS / HISTORIAS
+       - Edita las tarjetas en el HTML (busca <section id="testimonios">)
+       - Agrega o quita <div class="testimony-card">
+    ============================================================ -->
+    */
+    .testimonies {
+      padding: 6rem 6%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .testimonies-header { text-align: center; margin-bottom: 3.5rem; }
+    .testimonies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .testimony-card {
+      background: var(--gray-light);
+      border-radius: 24px;
+      padding: 2rem;
+      position: relative;
+    }
+    .testimony-quote {
+      font-size: 3rem;
+      color: var(--pink);
+      font-family: Georgia, serif;
+      line-height: 1;
+      margin-bottom: .5rem;
+    }
+    .testimony-text {
+      font-size: .92rem;
+      color: var(--black);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+    .testimony-author {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+    }
+    .author-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--white);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .author-name {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: .95rem;
+    }
+    .author-role { font-size: .78rem; color: var(--gray); }
+
+    /* ============================================================
+       SECCIÓN: CONTACTO
+       - Edita los datos de contacto en el HTML (busca <section id="contacto">)
+       - El formulario envía a whatsapp; cambia el número abajo en el JS
+    ============================================================ -->
+    */
+    .contact {
+      background: var(--gray-light);
+      padding: 6rem 6%;
+    }
+    .contact-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .contact-icon {
+      width: 46px; height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(255,45,139,.3);
+    }
+    .contact-detail-label {
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: .2rem;
+    }
+    .contact-detail-value {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    /* Formulario de contacto */
+    .contact-form {
+      background: var(--white);
+      border-radius: 28px;
+      padding: 2.5rem;
+      box-shadow: 0 8px 40px rgba(0,0,0,.08);
+    }
+    .contact-form h3 {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      margin-bottom: 1.5rem;
+    }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: .4rem;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: .85rem 1.1rem;
+      border: 2px solid #EBEBEB;
+      border-radius: 14px;
+      font-family: 'Poppins', sans-serif;
+      font-size: .9rem;
+      background: var(--white);
+      transition: border-color .2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--pink);
+    }
+    .form-group textarea { height: 120px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    /* ============================================================
+       PIE DE PÁGINA (FOOTER)
+       - Edita redes sociales, enlaces y texto en el HTML (busca <footer>)
+    ============================================================ -->
+    */
+    footer {
+      background: var(--black);
+      color: rgba(255,255,255,.7);
+      padding: 4rem 6% 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem;
+      max-width: 1100px;
+      margin: 0 auto 3rem;
+    }
+    .footer-logo-text {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: .4rem;
+    }
+    .footer-logo-text em { font-style: normal; color: var(--pink); }
+    .footer-tagline { font-size: .85rem; line-height: 1.7; margin-bottom: 1.5rem; }
+    .social-links { display: flex; gap: .8rem; }
+    .social-link {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: background .2s, transform .2s;
+      cursor: pointer;
+    }
+    .social-link:hover { background: var(--pink); transform: translateY(-3px); }
+    .footer-col h4 {
+      color: var(--white);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+    .footer-col ul li a {
+      font-size: .85rem;
+      transition: color .2s;
+    }
+    .footer-col ul li a:hover { color: var(--pink); }
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 0 auto;
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .8rem;
+    }
+
+    /* ============================================================
+       BOTÓN FLOTANTE DE WHATSAPP
+       - Cambia el número en el href abajo en el HTML
+    ============================================================ -->
+    */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 999;
+      width: 58px; height: 58px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 6px 24px rgba(37,211,102,.5);
+      transition: transform .2s, box-shadow .2s;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1) translateY(-3px);
+      box-shadow: 0 10px 30px rgba(37,211,102,.6);
+    }
+
+    /* ============================================================
+       ANIMACIONES
+    ============================================================ -->
+    */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    /* ============================================================
+       RESPONSIVE - Ajustes para móvil
+    ============================================================ -->
+    */
+    @media (max-width: 900px) {
+      .about       { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .hero-phone-card { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; flex-direction: column; gap: 0; }
+      .nav-links.open {
+        display: flex;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: var(--white);
+        padding: 1rem 6%;
+        box-shadow: 0 8px 30px rgba(0,0,0,.1);
+      }
+      .nav-links.open li a { display: block; padding: .7rem 0; border-bottom: 1px solid #f0f0f0; }
+      .hamburger { display: flex; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .donate-steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       BARRA DE NAVEGACIÓN
+       Modifica: nombre de fundación, enlaces del menú
+  ============================================================ -->
+  <nav id="navbar">
+    <div class="nav-logo">
+      <!-- Nombre de la fundación en la barra superior -->
+      <span class="small">Fundación</span>
+      <span class="big">Ayudar <em>♥</em> te da Felicidad</span>
+    </div>
+
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- ▼ MENÚ DE NAVEGACIÓN — agrega o quita <li> para más/menos secciones -->
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#programas">Programas</a></li>
+      <li><a href="#testimonios">Historias</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <!-- Botón de llamada — cambia el número de teléfono -->
+      <li><a href="tel:+59177054567" class="btn-nav">📞 Llámanos</a></li>
+    </ul>
+  </nav>
+
+  <!-- ============================================================
+       SECCIÓN HERO (BANNER PRINCIPAL)
+       Modifica: título principal, subtítulo, botones, número de teléfono
+  ============================================================ -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg"></div>
+
+    <!-- Corazones decorativos -->
+    <div class="hearts">
+      <span>🩷</span>
+      <span style="font-size:1.4rem; margin-top:.4rem;">💗</span>
+    </div>
+
+    <div class="hero-content">
+      <!-- Etiqueta pequeña arriba del título -->
+      <div class="hero-tag">💝 Juntos marcamos la diferencia</div>
+
+      <!-- TÍTULO PRINCIPAL — edita aquí -->
+      <h1>
+        Ayudar <span>te da</span><br/>Felicidad
+      </h1>
+
+      <!-- SUBTÍTULO — edita aquí -->
+      <p>
+        Somos una fundación dedicada a transformar vidas a través del amor,
+        la solidaridad y el trabajo conjunto. Tu apoyo hace posible que
+        cientos de niños y familias tengan un mejor futuro.
+      </p>
+
+      <!-- BOTONES DEL HERO — edita texto y href -->
+      <div class="hero-buttons">
+        <a href="#donar" class="btn btn-primary">❤️ Quiero Ayudar</a>
+        <a href="#nosotros" class="btn btn-outline">Conoce más →</a>
+      </div>
+    </div>
+
+    <!-- Tarjeta de teléfono flotante (se oculta en móvil) -->
+    <div class="hero-phone-card">
+      <div class="label">Llámanos ahora</div>
+      <!-- NÚMERO DE TELÉFONO — edita aquí -->
+      <div class="number">+591 77054567</div>
+      <div class="sub">Lunes a Viernes · 8am – 6pm</div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN ESTADÍSTICAS
+       Modifica: número, ícono y descripción de cada tarjeta
+       Para agregar una nueva tarjeta, copia un bloque <div class="stat-card">
+       Para eliminar, borra el bloque completo
+  ============================================================ -->
+  <section class="stats">
+    <div class="stats-grid">
+
+      <!-- Tarjeta 1 -->
+      <div class="stat-card">
+        <div class="stat-icon">👶</div>
+        <div class="stat-number">500+</div>           <!-- Número grande -->
+        <div class="stat-label">Niños beneficiados</div>  <!-- Descripción -->
+      </div>
+
+      <!-- Tarjeta 2 -->
+      <div class="stat-card">
+        <div class="stat-icon">👨‍👩‍👧‍👦</div>
+        <div class="stat-number">200+</div>
+        <div class="stat-label">Familias ayudadas</div>
+      </div>
+
+      <!-- Tarjeta 3 -->
+      <div class="stat-card">
+        <div class="stat-icon">🏫</div>
+        <div class="stat-number">15</div>
+        <div class="stat-label">Programas activos</div>
+      </div>
+
+      <!-- Tarjeta 4 -->
+      <div class="stat-card">
+        <div class="stat-icon">💖</div>
+        <div class="stat-number">8+</div>
+        <div class="stat-label">Años de trabajo</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN NOSOTROS
+       Modifica: título, párrafos, el emoji/imagen del cuadro visual,
+       y el número del badge (años de impacto)
+  ============================================================ -->
+  <section id="nosotros">
+    <div class="about">
+
+      <!-- Lado visual -->
+      <div class="about-visual">
+        <!-- Aquí puedes poner una imagen real:
+             <img src="tu-foto.jpg" style="border-radius:30px; width:100%;" alt="Niños felices"/>
+             En su lugar actualmente hay un emoji grande -->
+        <div class="about-img-box">🌟</div>
+
+        <!-- Badge flotante — edita el número y texto -->
+        <div class="about-badge">
+          <strong>+500</strong>
+          <span>Vidas<br/>transformadas</span>
+        </div>
+      </div>
+
+      <!-- Lado de texto -->
+      <div class="about-text">
+        <span class="section-tag">Quiénes somos</span>
+
+        <!-- TÍTULO DE SECCIÓN -->
+        <h2 class="section-title">
+          Creemos que <em>ayudar</em><br/>te da felicidad
+        </h2>
+
+        <!-- PÁRRAFOS — edita o agrega más -->
+        <p class="section-body">
+          Somos una fundación comprometida con el bienestar de las comunidades más
+          vulnerables de Bolivia. Trabajamos cada día para brindar oportunidades
+          reales a niños, jóvenes y familias que lo necesitan.
+        </p>
+        <p class="section-body">
+          Nuestro enfoque está en la educación, nutrición y apoyo emocional, porque
+          creemos que cuando ayudas a otros, también creces tú. El amor que das
+          siempre regresa multiplicado.
+        </p>
+
+        <!-- BOTÓN -->
+        <a href="#programas" class="btn btn-pink">Ver nuestros programas →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN PROGRAMAS
+       Modifica: título de sección, y cada tarjeta de programa
+       Para agregar: copia un bloque <div class="program-card">
+       Para eliminar: borra el bloque completo
+  ============================================================ -->
+  <section id="programas" class="programs">
+    <div class="programs-header">
+      <span class="section-tag">Lo que hacemos</span>
+      <h2 class="section-title">Nuestros <em>programas</em></h2>
+      <!-- Descripción de la sección -->
+      <p class="section-body">
+        Trabajamos en distintas áreas para generar un impacto completo y duradero
+        en la vida de quienes más lo necesitan.
+      </p>
+    </div>
+
+    <div class="programs-grid">
+
+      <!-- Programa 1 -->
+      <div class="program-card">
+        <div class="program-icon">📚</div>
+        <div class="program-title">Educación y becas</div>    <!-- Nombre del programa -->
+        <div class="program-desc">
+          Brindamos acceso a educación de calidad con materiales, becas escolares
+          y tutorías personalizadas para niños y jóvenes.
+        </div>
+      </div>
+
+      <!-- Programa 2 -->
+      <div class="program-card">
+        <div class="program-icon">🍽️</div>
+        <div class="program-title">Nutrición y alimentación</div>
+        <div class="program-desc">
+          Garantizamos una alimentación balanceada mediante comedores comunitarios
+          y entrega de canastas nutritivas cada mes.
+        </div>
+      </div>
+
+      <!-- Programa 3 -->
+      <div class="program-card">
+        <div class="program-icon">🏥</div>
+        <div class="program-title">Salud y bienestar</div>
+        <div class="program-desc">
+          Organizamos jornadas médicas gratuitas, controles pediátricos y
+          campañas de vacunación en zonas alejadas.
+        </div>
+      </div>
+
+      <!-- Programa 4 -->
+      <div class="program-card">
+        <div class="program-icon">🎨</div>
+        <div class="program-title">Arte y cultura</div>
+        <div class="program-desc">
+          Talleres de música, danza y manualidades que fortalecen el desarrollo
+          emocional y la autoestima de los niños.
+        </div>
+      </div>
+
+      <!-- Programa 5 -->
+      <div class="program-card">
+        <div class="program-icon">👩‍💼</div>
+        <div class="program-title">Empleo para madres</div>
+        <div class="program-desc">
+          Capacitaciones en oficios y emprendimiento para madres de familia,
+          generando independencia económica en el hogar.
+        </div>
+      </div>
+
+      <!-- Programa 6 -->
+      <div class="program-card">
+        <div class="program-icon">🌱</div>
+        <div class="program-title">Medio ambiente</div>
+        <div class="program-desc">
+          Iniciativas de reciclaje, huertos escolares y concientización ambiental
+          con la participación activa de los niños.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN CÓMO AYUDAR / DONAR
+       Modifica: texto introductorio y cada paso
+       Para agregar pasos: copia un bloque <div class="donate-step">
+  ============================================================ -->
+  <section id="donar" class="donate">
+    <div class="donate-inner">
+      <span class="section-tag">Sé parte del cambio</span>
+      <h2 class="section-title">¿Cómo puedo <em style="color:#FFD6EF;">ayudar?</em></h2>
+      <p class="section-body">
+        Apoyar es muy fácil. En solo tres pasos puedes marcar la diferencia
+        en la vida de un niño o una familia que lo necesita.
+      </p>
+
+      <div class="donate-steps">
+
+        <!-- Paso 1 -->
+        <div class="donate-step">
+          <div class="step-number">01</div>
+          <div class="step-title">Contáctanos</div>
+          <div class="step-desc">
+            Escríbenos o llámanos para contarnos cómo deseas contribuir.
+          </div>
+        </div>
+
+        <!-- Paso 2 -->
+        <div class="donate-step">
+          <div class="step-number">02</div>
+          <div class="step-title">Elige tu forma</div>
+          <div class="step-desc">
+            Puedes donar dinero, tiempo, ropa, alimentos o tus habilidades.
+          </div>
+        </div>
+
+        <!-- Paso 3 -->
+        <div class="donate-step">
+          <div class="step-number">03</div>
+          <div class="step-title">¡Transforma vidas!</div>
+          <div class="step-desc">
+            Tu gesto de amor llega directamente a quienes más lo necesitan.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BOTONES DE ACCIÓN — edita href con tu número de WhatsApp -->
+      <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+        <!-- Cambia el número de WhatsApp: 591 = código de Bolivia + tu número -->
+        <a href="https://wa.me/59177054567?text=Hola,%20quiero%20ayudar%20a%20la%20fundación"
+           class="btn btn-primary" target="_blank">
+          💬 WhatsApp
+        </a>
+        <a href="tel:+59177054567" class="btn btn-outline">📞 Llamar ahora</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN TESTIMONIOS
+       Modifica: texto, autor y rol de cada tarjeta
+       Para agregar: copia un bloque <div class="testimony-card">
+       Para eliminar: borra el bloque completo
+  ============================================================ -->
+  <section id="testimonios" class="testimonies">
+    <div class="testimonies-header">
+      <span class="section-tag">Historias reales</span>
+      <h2 class="section-title">Lo que dicen <em>las familias</em></h2>
+    </div>
+
+    <div class="testimonies-grid">
+
+      <!-- Testimonio 1 -->
+      <div class="testimony-card">
+        <div class="testimony-quote">"</div>
+        <!-- TEXTO DEL TESTIMONIO -->
+        <p class="testimony-text">
+          Gracias a la fundación mi hijo pudo seguir estudiando. Nos dieron
+          los útiles y el apoyo emocional que tanto necesitábamos. Son un ángel
+          en nuestras vidas.
+        </p>
+        <div class="testimony-author">
+          <!-- Inicial del nombre en el avatar -->
+          <div class="author-avatar">M</div>
+          <div>
+            <div class="author-name">María Flores</div>   <!-- Nombre -->
+            <div class="author-role">Madre de familia · Santa Cruz</div>  <!-- Rol -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonio 2 -->
+      <div class="testimony-card">
+        <div class="testimony-quote">"</div>
+        <p class="testimony-text">
+          Los talleres de arte cambiaron a mi hija. Antes era muy tímida y ahora
+          canta, baila y sonríe todo el tiempo. Qué regalo tan grande.
+        </p>
+        <div class="testimony-author">
+          <div class="author-avatar">J</div>
+          <div>
+            <div class="author-name">Juan Mamani</div>
+            <div class="author-role">Padre voluntario · Cochabamba</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonio 3 -->
+      <div class="testimony-card">
+        <div class="testimony-quote">"</div>
+        <p class="testimony-text">
+          Cuando más lo necesitaba, la fundación apareció. Me capacitaron,
+          me ayudaron a emprender y ahora tengo mi propio pequeño negocio.
+        </p>
+        <div class="testimony-author">
+          <div class="author-avatar">L</div>
+          <div>
+            <div class="author-name">Lucía Quispe</div>
+            <div class="author-role">Emprendedora · El Alto</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN CONTACTO
+       Modifica: datos de contacto (teléfono, email, dirección, horario)
+       El formulario abre WhatsApp con el mensaje escrito
+  ============================================================ -->
+  <section id="contacto" class="contact">
+    <div class="contact-inner">
+
+      <!-- Información de contacto -->
+      <div>
+        <span class="section-tag">Hablemos</span>
+        <h2 class="section-title">Ponte en <em>contacto</em></h2>
+        <p class="section-body">
+          Estamos aquí para escucharte. Ya sea que quieras donar, ser voluntario
+          o simplemente saber más, escríbenos o llámanos.
+        </p>
+
+        <div class="contact-info">
+
+          <!-- Teléfono — edita el número -->
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-detail-label">Teléfono</div>
+              <div class="contact-detail-value">+591 77054567</div>
+            </div>
+          </div>
+
+          <!-- Email — edita la dirección de correo -->
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <div class="contact-detail-label">Correo electrónico</div>
+              <div class="contact-detail-value">fundacion@ayudar.bo</div>
+            </div>
+          </div>
+
+          <!-- Dirección — edita la ubicación -->
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-detail-label">Dirección</div>
+              <div class="contact-detail-value">Santa Cruz de la Sierra, Bolivia</div>
+            </div>
+          </div>
+
+          <!-- Horario — edita los días y horas -->
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <div class="contact-detail-label">Horario de atención</div>
+              <div class="contact-detail-value">Lun – Vie · 8:00 am – 6:00 pm</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Formulario de contacto -->
+      <div class="contact-form">
+        <h3>📩 Envíanos un mensaje</h3>
+
+        <!-- FORMULARIO — los campos envían a WhatsApp con el JS del final -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" placeholder="Tu nombre"/>
+          </div>
+          <div class="form-group">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" placeholder="+591 ..."/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" placeholder="tu@correo.com"/>
+        </div>
+
+        <!-- TIPO DE AYUDA — agrega o quita <option> -->
+        <div class="form-group">
+          <label for="tipo">¿Cómo quieres ayudar?</label>
+          <select id="tipo">
+            <option value="">Selecciona una opción...</option>
+            <option value="donacion">Donación económica</option>
+            <option value="voluntario">Ser voluntario/a</option>
+            <option value="especie">Donación en especie</option>
+            <option value="empresa">Alianza corporativa</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" placeholder="Cuéntanos cómo quieres contribuir..."></textarea>
+        </div>
+
+        <!-- BOTÓN ENVIAR — llama a la función del JS -->
+        <button class="btn btn-pink" style="width:100%; justify-content:center; font-size:1rem;"
+                onclick="enviarWhatsApp()">
+          💬 Enviar por WhatsApp
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PIE DE PÁGINA (FOOTER)
+       Modifica: descripción, enlaces, redes sociales, año y nombre
+  ============================================================ -->
+  <footer>
+    <div class="footer-grid">
+
+      <!-- Columna 1: Logo y descripción -->
+      <div>
+        <div class="footer-logo-text">Ayudar <em>♥</em> te da Felicidad</div>
+        <!-- Descripción corta de la fundación -->
+        <p class="footer-tagline">
+          Transformamos vidas a través del amor y la solidaridad.
+          Únete a nuestra causa y sé parte del cambio.
+        </p>
+        <!-- REDES SOCIALES — cambia href por tus URLs reales -->
+        <div class="social-links">
+          <a href="https://facebook.com" target="_blank" class="social-link" title="Facebook">📘</a>
+          <a href="https://instagram.com" target="_blank" class="social-link" title="Instagram">📸</a>
+          <a href="https://wa.me/59177054567" target="_blank" class="social-link" title="WhatsApp">💬</a>
+          <a href="https://tiktok.com" target="_blank" class="social-link" title="TikTok">🎵</a>
+        </div>
+      </div>
+
+      <!-- Columna 2: Navegación rápida -->
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#programas">Programas</a></li>
+          <li><a href="#testimonios">Historias</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+
+      <!-- Columna 3: Programas -->
+      <div class="footer-col">
+        <h4>Programas</h4>
+        <ul>
+          <li><a href="#programas">Educación</a></li>
+          <li><a href="#programas">Nutrición</a></li>
+          <li><a href="#programas">Salud</a></li>
+          <li><a href="#programas">Arte y cultura</a></li>
+          <li><a href="#programas">Empleo</a></li>
+        </ul>
+      </div>
+
+      <!-- Columna 4: Contacto rápido -->
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <!-- Edita con tus datos reales -->
+          <li><a href="tel:+59177054567">📞 +591 77054567</a></li>
+          <li><a href="mailto:fundacion@ayudar.bo">✉️ fundacion@ayudar.bo</a></li>
+          <li><a href="#contacto">📍 Santa Cruz, Bolivia</a></li>
+          <li><a href="#donar">❤️ Quiero donar</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Barra inferior del footer -->
+    <div class="footer-bottom">
+      <!-- Edita el año y nombre de la fundación -->
+      <span>© 2024 Fundación Ayudar te da Felicidad. Todos los derechos reservados.</span>
+      <span>Hecho con ❤️ en Bolivia</span>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       BOTÓN FLOTANTE DE WHATSAPP
+       Cambia el número en el href (591 = Bolivia + tu número sin 0)
+  ============================================================ -->
+  <a href="https://wa.me/59177054567?text=Hola,%20me%20interesa%20apoyar%20a%20la%20fundación"
+     class="whatsapp-float" target="_blank" title="Escríbenos por WhatsApp">
+    💬
+  </a>
+
+  <!-- ============================================================
+       JAVASCRIPT
+       - toggleMenu(): abre/cierra el menú en móvil
+       - enviarWhatsApp(): toma los datos del formulario y abre WhatsApp
+       IMPORTANTE: cambia el número de teléfono en la variable TELEFONO_WA
+  ============================================================ -->
+  <script>
+    // ▼ CAMBIA AQUÍ tu número de WhatsApp (sin + ni espacios, con código de país)
+    const TELEFONO_WA = '59177054567';
+
+    /* Menú hamburguesa en móvil */
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    /* Cerrar el menú al hacer clic en un enlace */
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+
+    /* Envío del formulario de contacto a WhatsApp */
+    function enviarWhatsApp() {
+      const nombre   = document.getElementById('nombre').value.trim();
+      const telefono = document.getElementById('telefono').value.trim();
+      const email    = document.getElementById('email').value.trim();
+      const tipo     = document.getElementById('tipo').value;
+      const mensaje  = document.getElementById('mensaje').value.trim();
+
+      if (!nombre || !mensaje) {
+        alert('Por favor completa al menos tu nombre y un mensaje.');
+        return;
+      }
+
+      /* Mensaje que se enviará por WhatsApp — edita el formato si lo deseas */
+      const texto = `Hola Fundación Ayudar te da Felicidad! 👋
+
+*Nombre:* ${nombre}
+*Teléfono:* ${telefono || 'No indicado'}
+*Email:* ${email || 'No indicado'}
+*Tipo de ayuda:* ${tipo || 'No especificado'}
+*Mensaje:* ${mensaje}`;
+
+      const url = `https://wa.me/${TELEFONO_WA}?text=${encodeURIComponent(texto)}`;
+      window.open(url, '_blank');
+    }
+
+    /* Sombra en la navbar al hacer scroll */
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      nav.style.boxShadow = window.scrollY > 20
+        ? '0 4px 30px rgba(0,0,0,.12)'
+        : '0 2px 20px rgba(0,0,0,.08)';
+    });
+  </script>
+
+</body>
+</html>
